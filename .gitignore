@@ -1,0 +1,20 @@
+# Raw research scratch (scraped pages, dumps, worked notes) — not part of the
+# deliverable. The curated output lives in docs/.
+/*.html
+/*.json
+/*.txt
+/*.pdf
+/*.md
+!/README.md
+/api.sh
+/strip*.py
+
+# Tooling / local state
+.commandcode/
+__pycache__/
+*.pyc
+~$*
+
+# OS noise
+.DS_Store
+Thumbs.db

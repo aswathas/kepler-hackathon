@@ -1,0 +1,10 @@
+# Never let git convert line endings inside binaries.
+*.pdf   binary
+*.ttf   binary
+*.png   binary
+*.jpg   binary
+
+# Keep the sources and build script byte-exact across clones.
+*.md    text eol=lf
+*.py    text eol=lf
+*.html  text eol=lf
