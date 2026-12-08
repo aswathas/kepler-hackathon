@@ -10,8 +10,15 @@ with the images that platform wants.
 | File | What it is |
 |---|---|
 | [`../../FACTS.md`](../../FACTS.md) | The only place numbers live. Never type a number from memory. |
-| [`COPY-BANK.md`](./COPY-BANK.md) | Every reusable paragraph: short blurb, long description, rules, eligibility, judging, FAQ. Paste from here, not from the platform itself. |
+| [`TEAMMATE-BRIEF.md`](./TEAMMATE-BRIEF.md) | One-page briefing for whoever is doing the listings. |
+| [`COPY-BANK.md`](./COPY-BANK.md) | Reusable paragraphs: short blurb, long description, rules, FAQ. |
 | [`ASSETS.md`](./ASSETS.md) | Which poster file to upload where, and the exact pixel sizes. |
+
+Each platform folder has two files:
+
+- **`README.md`** — how to do that platform: the gate, the steps, the traps.
+- **`LISTING.md`** — the finished student-facing text, in that platform's field
+  order, ready to paste. This is what students actually read.
 
 ## The order to do them in
 
