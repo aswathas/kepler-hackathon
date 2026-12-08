@@ -23,6 +23,7 @@ GitHub API call.
 | `assets/` | Poster template and renderer — one template, 36 exports |
 | `tracker/` | Which listings are live, and the daily registration count |
 | `comms/` | WhatsApp brief templates for the organiser team |
+| `skills/aswath-hackathon-ops/` | The procedure this repo was built from — read it before changing the structure |
 | `docs/superpowers/specs/2026-12-02-kepler-hackathon-design.md` | The design: intent, goals, constraints, options considered, the chosen approach |
 | `docs/superpowers/specs/2026-12-02-kepler-hackathon-master-plan.md` | The operating document: roles, 31-day calendar, sponsorship, prizes, compliance, instrumentation, risk register, templates |
 | `docs/superpowers/specs/2026-12-08-kepler-hackathon-growth-design.md` | The current growth spec — reconciles this plan with what the live site actually sells |
