@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kepler First Orbit — poster</title>
+<style>
+  :root {
+    --bg: #0B0B0C;
+    --ink: #F2F0EA;
+    --accent: #F59E0B;
+    --muted: rgba(242, 240, 234, 0.62);
+    --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+    --u: 1px;
+    --pad: 80px;
+    --track: 0.08em;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .poster {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    padding: var(--pad);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* The ring is a square element sized to the short edge and pinned to the
+     top-right, so it never stretches: a stretched viewBox turned the orbit into
+     a flat lozenge on 1600x900 and 1200x627. */
+  .ring {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--ring-size);
+    height: var(--ring-size);
+    pointer-events: none;
+  }
+
+  /* Let the poster's flex column lay out the body's children directly, so
+     .cta can align-self and .footer can push to the bottom. */
+  #body { display: contents; }
+
+  .eyebrow {
+    margin: 0 0 calc(var(--u) * 26);
+    font-family: var(--mono);
+    font-size: calc(var(--u) * 26);
+    letter-spacing: 0.24em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .headline {
+    margin: 0 0 calc(var(--u) * 30);
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: calc(var(--u) * 86);
+    line-height: 0.94;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    max-width: 15ch;
+  }
+
+  .label {
+    margin: 0 0 calc(var(--u) * 10);
+    font-family: var(--mono);
+    font-size: calc(var(--u) * 22);
+    letter-spacing: var(--track);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .big {
+    margin: 0 0 calc(var(--u) * 12);
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: calc(var(--u) * 148);
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    color: var(--accent);
+  }
+
+  .sub {
+    margin: 0 0 calc(var(--u) * 28);
+    font-family: var(--sans);
+    font-size: calc(var(--u) * 28);
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 34ch;
+  }
+
+  .rows {
+    margin: 0 0 calc(var(--u) * 30);
+    display: grid;
+    grid-template-columns: calc(var(--u) * 150) 1fr;
+    font-family: var(--mono);
+    font-size: calc(var(--u) * 24);
+    line-height: calc(var(--u) * 40);
+  }
+
+  .rows dt { color: var(--accent); letter-spacing: var(--track); margin: 0; }
+  .rows dd { margin: 0; }
+
+  .prize-table {
+    margin: 0 0 calc(var(--u) * 30);
+    border-top: 1px solid rgba(242, 240, 234, 0.22);
+  }
+
+  .prize-row {
+    display: grid;
+    grid-template-columns: calc(var(--u) * 150) 1fr auto;
+    gap: calc(var(--u) * 12);
+    align-items: baseline;
+    padding: calc(var(--u) * 18) 0;
+    border-bottom: 1px solid rgba(242, 240, 234, 0.14);
+    font-family: var(--mono);
+    font-size: calc(var(--u) * 25);
+  }
+
+  .prize-row .rank { color: var(--accent); letter-spacing: var(--track); }
+  .prize-row .amount { font-weight: 700; white-space: nowrap; }
+
+  .steps { margin: 0 0 calc(var(--u) * 26); padding: 0; list-style: none; }
+  .steps li {
+    display: grid;
+    grid-template-columns: calc(var(--u) * 52) 1fr;
+    font-family: var(--mono);
+    font-size: calc(var(--u) * 24);
+    line-height: calc(var(--u) * 46);
+  }
+  .steps .n { color: var(--accent); }
+
+  .cta {
+    align-self: flex-start;
+    margin: 0 0 calc(var(--u) * 22);
+    padding: calc(var(--u) * 18) calc(var(--u) * 46);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--sans);
+    font-weight: 800;
+    font-size: calc(var(--u) * 30);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .footer {
+    margin: auto 0 0;
+    padding-top: calc(var(--u) * 20);
+    font-family: var(--mono);
+    font-size: calc(var(--u) * 24);
+    letter-spacing: 0.02em;
+  }
+
+  .spacer { flex: 1 1 auto; }
+
+  /* portrait / story: stack the prize above the facts */
+  .tall .headline { font-size: calc(var(--u) * 96); max-width: 16ch; }
+  .tall .big { font-size: calc(var(--u) * 170); }
+  .wide .headline { font-size: calc(var(--u) * 78); max-width: 20ch; }
+  .wide .big { font-size: calc(var(--u) * 118); }
+  .wide .sub { max-width: 42ch; }
+
+  /* Landscape: two columns so the facts sit beside the headline instead of
+     leaving the right half of the frame empty. */
+  .poster.wide {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    column-gap: calc(var(--u) * 44);
+    align-content: center;
+  }
+  .poster.wide .eyebrow,
+  .poster.wide .headline,
+  .poster.wide .label,
+  .poster.wide .big,
+  .poster.wide .sub,
+  .poster.wide .cta { grid-column: 1; justify-self: start; }
+  .poster.wide .rows,
+  .poster.wide .prize-table,
+  .poster.wide .steps {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    align-self: center;
+  }
+  .poster.wide .footer {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: calc(var(--u) * 40);
+  }
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+  <svg class="ring" id="ring" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <clipPath id="safe"><rect x="0" y="0" width="1000" height="560" /></clipPath>
+    </defs>
+    <g clip-path="url(#safe)">
+      <ellipse cx="1010" cy="430" rx="330" ry="360"
+               fill="none" stroke="#F2F0EA" stroke-opacity="0.42" stroke-width="2.4" />
+      <!-- Node sits on the ellipse path at its rightmost visible point. -->
+      <circle cx="680" cy="430" r="9" fill="#F59E0B" />
+      <!-- A short tangent stub keeps the node reading as "on the orbit" even
+           when the clip cuts the arc away below it. -->
+      <path d="M680 430 L 690 470" stroke="#F2F0EA" stroke-opacity="0.42" stroke-width="2.4" />
+    </g>
+  </svg>
+  <div id="body"></div>
+  <div class="footer" id="footer"></div>
+</div>
+
+<script>
+const FACTS = {
+  url: "kepler.aichargelabs.com/hackathon",
+  closes: "29 December 2026",
+  fee: "₹49",
+  tracks: "Student / Solo builder / Team",
+};
+
+const VARIANTS = {
+  hero: (v, tall) => `
+    <p class="eyebrow">First Orbit · AiChargeLabs</p>
+    <h1 class="headline">Build something brilliant</h1>
+    ${tall ? '<div class="spacer"></div>' : ''}
+    <p class="label">First prize, total value</p>
+    <p class="big">₹80,000</p>
+    <p class="sub">₹20,000 cash + 1 year Kepler. Bring your own model — build any app you like.</p>
+    ${tall ? '<div class="spacer"></div>' : ''}
+    <dl class="rows">
+      <dt>CLOSES</dt><dd>${FACTS.closes}</dd>
+      <dt>FEE</dt><dd>${FACTS.fee}</dd>
+      <dt>TRACKS</dt><dd>${FACTS.tracks}</dd>
+    </dl>
+    <p class="cta">Register</p>`,
+
+  prizes: (v, tall) => `
+    <p class="eyebrow">First Orbit · Prizes</p>
+    <h1 class="headline">Three builders win</h1>
+    <p class="label">Cash plus Kepler subscription</p>
+    <div class="prize-table">
+      <div class="prize-row"><span class="rank">FIRST</span><span>₹20,000 cash + 1 year Kepler</span><span class="amount">₹80,000</span></div>
+      <div class="prize-row"><span class="rank">SECOND</span><span>₹10,000 cash + 6 months Kepler</span><span class="amount">₹40,000</span></div>
+      <div class="prize-row"><span class="rank">THIRD</span><span>3 months Kepler</span><span class="amount">₹15,000</span></div>
+    </div>
+    <p class="sub">Prize value is cash and subscription together. Judged on usefulness, execution and clarity.</p>
+    <p class="cta">Register · ${FACTS.fee}</p>`,
+
+  whatis: (v, tall) => `
+    <p class="eyebrow">First Orbit · What is Kepler</p>
+    <h1 class="headline">Your model. Your idea.</h1>
+    <p class="sub">Kepler runs locally on your machine and drives the AI agent you already pay for. No token limits imposed by us, no model credits to buy.</p>
+    <dl class="rows">
+      <dt>BRING</dt><dd>Claude Code, Codex, Gemini CLI</dd>
+      <dt>ALSO</dt><dd>OpenCode, Ollama, OpenRouter, GLM</dd>
+      <dt>YOU GET</dt><dd>4 runs on your key, +1 per referral</dd>
+    </dl>
+    <p class="cta">Start building</p>`,
+
+  how: (v, tall) => `
+    <p class="eyebrow">First Orbit · Five steps</p>
+    <h1 class="headline">Signup to showtime</h1>
+    <ol class="steps">
+      <li><span class="n">01</span><span>Register in a minute</span></li>
+      <li><span class="n">02</span><span>Verify your email</span></li>
+      <li><span class="n">03</span><span>Pay ${FACTS.fee}, your key is mailed</span></li>
+      <li><span class="n">04</span><span>Build with your own model</span></li>
+      <li><span class="n">05</span><span>Submit repo and a short post</span></li>
+    </ol>
+    <p class="sub">One project per paid participant. Public GitHub repo plus a Kepler-created pull request.</p>
+    <p class="cta">Register</p>`,
+
+  countdown: (v, tall) => `
+    <p class="eyebrow">First Orbit · Closing soon</p>
+    <h1 class="headline">Entries close</h1>
+    <p class="big">29 DEC</p>
+    <p class="sub">Registrations close ${FACTS.closes} at 23:59 IST. Winners announced 1 January 2027.</p>
+    ${tall ? '<div class="spacer"></div>' : ''}
+    <dl class="rows">
+      <dt>FEE</dt><dd>${FACTS.fee} per registration</dd>
+      <dt>PRIZE</dt><dd>₹80,000 total value, first place</dd>
+      <dt>TRACKS</dt><dd>${FACTS.tracks}</dd>
+    </dl>
+    <p class="cta">Register now</p>`,
+
+  clubs: (v, tall) => `
+    <p class="eyebrow">First Orbit · Campus clubs</p>
+    <h1 class="headline">Bring your club</h1>
+    <p class="sub">College technical clubs get a co-host badge, a ready-to-post pack, a private channel with the organisers, and priority judging for three submissions.</p>
+    <dl class="rows">
+      <dt>ASK</dt><dd>Three posts in week one</dd>
+      <dt>GET</dt><dd>Co-host badge and certificate</dd>
+      <dt>PLUS</dt><dd>Your club's signups, reported to you</dd>
+    </dl>
+    <p class="cta">Co-host with us</p>`,
+};
+
+const params = new URLSearchParams(location.search);
+const variant = params.get("v") || "hero";
+const width = parseInt(params.get("w") || "1080", 10);
+const height = parseInt(params.get("h") || "1080", 10);
+
+document.documentElement.style.setProperty("--w", width + "px");
+
+const root = document.documentElement;
+root.style.width = width + "px";
+root.style.height = height + "px";
+document.body.style.width = width + "px";
+document.body.style.height = height + "px";
+document.getElementById("poster").style.width = width + "px";
+document.getElementById("poster").style.height = height + "px";
+
+const shortest = Math.min(width, height);
+const u = shortest / 1080;
+root.style.setProperty("--u", u.toFixed(4) + "px");
+root.style.setProperty("--pad", Math.round(shortest * 0.074) + "px");
+root.style.setProperty("--ring-size", Math.round(shortest * 1.02) + "px");
+
+const poster = document.getElementById("poster");
+if (height / width > 1.15) poster.classList.add("tall");
+if (width / height > 1.4) poster.classList.add("wide");
+
+const render = VARIANTS[variant] || VARIANTS.hero;
+document.getElementById("body").innerHTML = render(variant, poster.classList.contains("tall"));
+document.getElementById("footer").textContent = "Register at " + FACTS.url;
+</script>
+</body>
+</html>

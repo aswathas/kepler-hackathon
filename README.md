@@ -18,11 +18,36 @@ GitHub API call.
 
 | Path | What it is |
 |---|---|
+| **`FACTS.md`** | **The only file with numbers. Fee, prizes, dates, links. Everything reads from it.** |
+| **`platform-registration/`** | **Per-platform listing packs: guides, copy, posters, checklists. Start at its `TEAMMATE-BRIEF.md`.** |
+| `assets/` | Poster template and renderer — one template, 36 exports |
+| `tracker/` | Which listings are live, and the daily registration count |
+| `comms/` | WhatsApp brief templates for the organiser team |
 | `docs/superpowers/specs/2026-12-02-kepler-hackathon-design.md` | The design: intent, goals, constraints, options considered, the chosen approach |
 | `docs/superpowers/specs/2026-12-02-kepler-hackathon-master-plan.md` | The operating document: roles, 31-day calendar, sponsorship, prizes, compliance, instrumentation, risk register, templates |
-| `docs/hackathon/kepler-hackathon-plan.pdf` | The two documents combined into one shareable PDF (cover + Part I + Part II) |
+| `docs/superpowers/specs/2026-12-08-kepler-hackathon-growth-design.md` | The current growth spec — reconciles this plan with what the live site actually sells |
+| `docs/hackathon/kepler-hackathon-plan.pdf` | The two planning documents combined into one shareable PDF |
 | `docs/hackathon/kepler-hackathon-plan.html` | The HTML the PDF is rendered from |
 | `scripts/build_hackathon_pdf.py` | Builds the PDF and HTML from the two markdown sources |
+
+> **The plan docs and the live site disagree, and the live site wins.**
+> The Dec 2026 plan describes a ₹1 entry fee and a sponsored ₹10,00,000 pool. The
+> live site charges **₹49**, closes **29 December 2026**, and awards **₹80,000 in
+> total value** to first place, funded by AiChargeLabs. `FACTS.md` records what is
+> actually live. Treat the older docs as the reasoning, not the price list.
+
+## Render the posters
+
+One template, six messages, six sizes. Requires only Chrome or Edge — no npm, no pip.
+
+```powershell
+.\assets\render.ps1                    # all 36 files into assets/export/
+.\assets\render.ps1 -Variant prizes    # one variant, all sizes
+```
+
+The script also copies each platform's chosen assets into
+`platform-registration/<platform>/posters/`.
+
 
 Raw research scratch (scraped pages, dumps) is intentionally untracked — see
 `.gitignore`.
